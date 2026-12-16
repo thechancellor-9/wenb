@@ -159,6 +159,17 @@ export function decodeEntities(text: string): string {
   return stripHtml(text)
 }
 
+// WordPress media must load from the WordPress subdomain now that the apex
+// domain serves the Next.js frontend on Vercel.
+function normalizeWpMediaUrl(url: string | null): string | null {
+  if (!url) return null
+  return url.replace(/^https?:\\/\\/(?:www\\.)?thechancellor\\.in(?=\\/wp-content\\/uploads\\/)/i, "https://wp.thechancellor.in")
+}
+
+function normalizeWpContentMedia(html: string): string {
+  return html.replace(/https?:\\/\\/(?:www\\.)?thechancellor\\.in(?=\\/wp-content\\/uploads\\/)/gi, "https://wp.thechancellor.in")
+}
+
 export function formatDate(iso: string): string {
   try {
     return new Date(iso).toLocaleDateString("en-IN", {
@@ -196,7 +207,7 @@ export function normalize(post: WPPost): Article {
     slug: post.slug,
     title: stripHtml(post.title.rendered),
     excerpt: stripHtml(post.excerpt.rendered),
-    content: post.content.rendered,
+    content: normalizeWpContentMedia(post.content.rendered),
     date: post.date,
     modified: post.modified,
     authorName: author?.name ? stripHtml(author.name) : "The Chancellor",
