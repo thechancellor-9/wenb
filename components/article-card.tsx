@@ -1,6 +1,5 @@
 import Link from "next/link"
 import { WPImage } from "@/components/wp-image"
-import { WPImage } from "@/components/wp-image"
 import type { Article } from "@/lib/wordpress"
 import { formatDate } from "@/lib/wordpress"
 
@@ -38,11 +37,7 @@ export function LeadCard({ article }: { article: Article }) {
       >
         {article.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={article.imageUrl || "/placeholder.svg"}
-            alt={article.imageAlt || article.title}
-            className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-          />
+          <WPImage src={article.imageUrl} alt={article.imageAlt || article.title} className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
         ) : (
           <div className="aspect-[4/3] w-full bg-secondary" />
         )}
@@ -77,11 +72,7 @@ export function FeatureCard({ article }: { article: Article }) {
       >
         {article.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={article.imageUrl || "/placeholder.svg"}
-            alt={article.imageAlt || article.title}
-            className="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          />
+          <WPImage src={article.imageUrl} alt={article.imageAlt || article.title} className="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
         ) : (
           <div className="aspect-[3/2] w-full bg-secondary" />
         )}
@@ -144,11 +135,7 @@ export function ListCard({ article }: { article: Article }) {
       >
         {article.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={article.imageUrl || "/placeholder.svg"}
-            alt={article.imageAlt || article.title}
-            className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-          />
+          <WPImage src={article.imageUrl} alt={article.imageAlt || article.title} className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" sizes="(max-width: 640px) 112px, 144px" />
         ) : (
           <div className="aspect-square w-full bg-secondary" />
         )}
