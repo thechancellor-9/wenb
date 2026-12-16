@@ -163,11 +163,19 @@ export function decodeEntities(text: string): string {
 // domain serves the Next.js frontend on Vercel.
 function normalizeWpMediaUrl(url: string | null): string | null {
   if (!url) return null
-  return url.replace(/^https?:\\/\\/(?:www\\.)?thechancellor\\.in(?=\\/wp-content\\/uploads\\/)/i, "https://wp.thechancellor.in")
+  return url
+    .replace("https://www.thechancellor.in/wp-content/uploads/", "https://wp.thechancellor.in/wp-content/uploads/")
+    .replace("http://www.thechancellor.in/wp-content/uploads/", "https://wp.thechancellor.in/wp-content/uploads/")
+    .replace("https://thechancellor.in/wp-content/uploads/", "https://wp.thechancellor.in/wp-content/uploads/")
+    .replace("http://thechancellor.in/wp-content/uploads/", "https://wp.thechancellor.in/wp-content/uploads/")
 }
 
 function normalizeWpContentMedia(html: string): string {
-  return html.replace(/https?:\\/\\/(?:www\\.)?thechancellor\\.in(?=\\/wp-content\\/uploads\\/)/gi, "https://wp.thechancellor.in")
+  return html
+    .replaceAll("https://www.thechancellor.in/wp-content/uploads/", "https://wp.thechancellor.in/wp-content/uploads/")
+    .replaceAll("http://www.thechancellor.in/wp-content/uploads/", "https://wp.thechancellor.in/wp-content/uploads/")
+    .replaceAll("https://thechancellor.in/wp-content/uploads/", "https://wp.thechancellor.in/wp-content/uploads/")
+    .replaceAll("http://thechancellor.in/wp-content/uploads/", "https://wp.thechancellor.in/wp-content/uploads/")
 }
 
 export function formatDate(iso: string): string {
