@@ -106,7 +106,7 @@ export function SiteHeader() {
           <span className="hidden w-6 md:block" aria-hidden="true" />
         </div>
         <p className="mt-3 text-center font-sans text-[0.68rem] uppercase tracking-[0.35em] text-muted-foreground">
-          A Fortnightly Review of Ideas &amp; Affairs
+          A Comprehensive Fortnightly
         </p>
       </div>
 
