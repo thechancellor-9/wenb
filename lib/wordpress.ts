@@ -223,7 +223,7 @@ export function normalize(post: WPPost): Article {
 
 async function wpFetch<T>(path: string): Promise<{ data: T; totalPages: number }> {
   const res = await fetch(`${API}${path}`, {
-    cache: "no-store",
+    next: { revalidate: 60 },
     headers: { Accept: "application/json" },
   })
   if (!res.ok) {
