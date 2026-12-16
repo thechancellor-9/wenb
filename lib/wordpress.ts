@@ -196,7 +196,7 @@ function pickImage(post: WPPost): { url: string | null; alt: string; caption: st
   const sizes = media.media_details?.sizes
   const url = sizes?.full?.source_url || sizes?.medium?.source_url || media.source_url || null
   return {
-    url,
+    url: normalizeWpMediaUrl(url),
     alt: media.alt_text || "",
     caption: media.caption ? stripHtml(media.caption.rendered) : "",
   }
