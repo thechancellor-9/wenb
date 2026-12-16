@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { WPImage } from "@/components/wp-image"
 import type { Article } from "@/lib/wordpress"
 import { formatDate } from "@/lib/wordpress"
 
