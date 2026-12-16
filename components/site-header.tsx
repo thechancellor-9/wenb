@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { Menu, X, Search, ChevronDown } from "lucide-react"
 import { NAV_SECTIONS } from "@/lib/wordpress"
+import { LatestTicker } from "@/components/latest-ticker"
 
 function currentDateline() {
   return new Date().toLocaleDateString("en-IN", {
@@ -216,6 +217,7 @@ export function SiteHeader() {
           </div>
         )}
       </nav>
+      <LatestTicker />
     </header>
   )
 }
