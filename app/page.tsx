@@ -12,7 +12,8 @@ import {
   type Article,
 } from "@/lib/wordpress"
 
-export const dynamic = "force-dynamic"
+// Rebuild the homepage in the background at most once per minute.
+export const revalidate = 60
 
 function HomeHero({ lead, latest }: { lead: Article; latest: Article[] }) {
   return (
