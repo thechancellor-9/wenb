@@ -128,7 +128,7 @@ export default async function ArticlePage({
           {/* Body */}
           <div
             className={`article-body mt-8${article.title.startsWith("Dr. Syama Prasad Mookerjee: The Sentinel of Bharat’s Territorial & Civilisational Unity") ? " article-body-mookerjee" : ""}`}
-            dangerouslySetInnerHTML={{ __html: article.content.replace(/<img(?![^>]*\\bloading=)[^>]*>/gi, (tag) => tag.replace("<img", '<img loading="lazy" decoding="async"')) }}
+            dangerouslySetInnerHTML={{ __html: article.content.replace(/<img(?![^>]*\bloading=)[^>]*>/gi, (tag) => tag.replace("<img", '<img loading="lazy" decoding="async"')) }}
           />
 
           {/* Tags */}
