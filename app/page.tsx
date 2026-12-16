@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { WPImage } from "@/components/wp-image"
+import { WPImage } from "@/components/wp-image"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { FeatureCard, HeadlineItem } from "@/components/article-card"
