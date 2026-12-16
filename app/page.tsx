@@ -1,6 +1,5 @@
 import Link from "next/link"
 import { WPImage } from "@/components/wp-image"
-import { WPImage } from "@/components/wp-image"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { FeatureCard, HeadlineItem } from "@/components/article-card"
@@ -28,11 +27,7 @@ function HomeHero({ lead, latest }: { lead: Article; latest: Article[] }) {
           >
             {lead.imageUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={lead.imageUrl || "/placeholder.svg"}
-                alt={lead.imageAlt || lead.title}
-                className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-              />
+              <WPImage src={lead.imageUrl} alt={lead.imageAlt || lead.title} className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" priority sizes="(max-width: 1024px) 100vw, 66vw" />
             ) : (
               <div className="aspect-[16/9] w-full bg-secondary" />
             )}
