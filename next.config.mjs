@@ -4,7 +4,15 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
-    unoptimized: true,
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "wp.thechancellor.in",
+        pathname: "/wp-content/uploads/**",
+      },
+    ],
+    minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   async headers() {
     return [
