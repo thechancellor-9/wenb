@@ -12,7 +12,7 @@ import {
   type Article,
 } from "@/lib/wordpress"
 
-export const dynamic = "force-dynamic"
+export const revalidate = 60
 
 function HomeHero({ lead, latest }: { lead: Article; latest: Article[] }) {
   return (
