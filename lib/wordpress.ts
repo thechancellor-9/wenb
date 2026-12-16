@@ -194,7 +194,7 @@ function pickImage(post: WPPost): { url: string | null; alt: string; caption: st
   const media = post._embedded?.["wp:featuredmedia"]?.[0]
   if (!media) return { url: null, alt: "", caption: "" }
   const sizes = media.media_details?.sizes
-  const url = sizes?.full?.source_url || sizes?.medium?.source_url || media.source_url || null
+  const url = sizes?.large?.source_url || sizes?.medium_large?.source_url || sizes?.full?.source_url || media.source_url || null
   return {
     url: normalizeWpMediaUrl(url),
     alt: media.alt_text || "",
