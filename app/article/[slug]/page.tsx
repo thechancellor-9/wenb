@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { WPImage } from "@/components/wp-image"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { SiteHeader } from "@/components/site-header"
@@ -109,11 +110,12 @@ export default async function ArticlePage({
           {/* Featured image */}
           {article.imageUrl && (
             <figure className="mt-8">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={article.imageUrl || "/placeholder.svg"}
+              <WPImage
+                src={article.imageUrl}
                 alt={article.imageAlt || article.title}
-                className="w-full object-cover"
+                className="h-auto w-full object-cover"
+                priority
+                sizes="(max-width: 768px) 100vw, 768px"
               />
               {article.imageCaption && (
                 <figcaption className="mt-2 font-sans text-xs text-muted-foreground">
@@ -126,7 +128,7 @@ export default async function ArticlePage({
           {/* Body */}
           <div
             className={`article-body mt-8${article.title.startsWith("Dr. Syama Prasad Mookerjee: The Sentinel of Bharat’s Territorial & Civilisational Unity") ? " article-body-mookerjee" : ""}`}
-            dangerouslySetInnerHTML={{ __html: article.content }}
+            dangerouslySetInnerHTML={{ __html: article.content.replace(/<img(?![^>]*\\bloading=)[^>]*>/gi, (tag) => tag.replace("<img", '<img loading="lazy" decoding="async"')) }}
           />
 
           {/* Tags */}
