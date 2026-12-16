@@ -1,5 +1,6 @@
 // WordPress headless client for The Chancellor
-// All content is fetched live (SSR) from the existing WordPress install.
+// WordPress content is cached briefly to keep the frontend responsive while
+// allowing newly published or edited stories to appear within about a minute.
 
 const WP_BASE =
   process.env.NEXT_PUBLIC_WP_URL?.replace(/\/$/, "") || "https://thechancellor.in"
@@ -212,7 +213,7 @@ export function normalize(post: WPPost): Article {
 
 async function wpFetch<T>(path: string): Promise<{ data: T; totalPages: number }> {
   const res = await fetch(`${API}${path}`, {
-    cache: "no-store",
+    next: { revalidate: 60 },
     headers: { Accept: "application/json" },
   })
   if (!res.ok) {
