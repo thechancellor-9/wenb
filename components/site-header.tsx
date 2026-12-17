@@ -61,12 +61,6 @@ export function SiteHeader() {
             {currentDateline()}
           </span>
           <div className="flex items-center gap-4">
-            <Link
-              href="/about"
-              className="font-sans uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
-            >
-              About
-            </Link>
             <button
               type="button"
               aria-label="Toggle search"
