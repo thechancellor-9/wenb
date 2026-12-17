@@ -23,6 +23,59 @@ export function SiteHeader() {
   const [searchOpen, setSearchOpen] = useState(false)
   const [sectionsOpen, setSectionsOpen] = useState(false)
   const [query, setQuery] = useState("")
+  const [weather, setWeather] = useState<{ temperature: number; description: string } | null>(null)
+  const [weatherLoading, setWeatherLoading] = useState(false)
+  const [weatherError, setWeatherError] = useState("")
+
+  async function loadLocalWeather() {
+    if (!navigator.geolocation) {
+      setWeatherError("Location unavailable")
+      return
+    }
+
+    setWeatherLoading(true)
+    setWeatherError("")
+    navigator.geolocation.getCurrentPosition(
+      async ({ coords }) => {
+        try {
+          const params = new URLSearchParams({
+            latitude: String(coords.latitude),
+            longitude: String(coords.longitude),
+            current: "temperature_2m,weather_code",
+            temperature_unit: "celsius",
+            timezone: "auto",
+          })
+          const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params.toString()}`)
+          if (!response.ok) throw new Error("Weather unavailable")
+          const data = await response.json()
+          const code = Number(data.current?.weather_code)
+          const descriptions: Record<number, string> = {
+            0: "Clear", 1: "Mostly clear", 2: "Partly cloudy", 3: "Cloudy",
+            45: "Foggy", 48: "Foggy", 51: "Drizzle", 53: "Drizzle", 55: "Drizzle",
+            56: "Freezing drizzle", 57: "Freezing drizzle", 61: "Rain", 63: "Rain",
+            65: "Heavy rain", 66: "Freezing rain", 67: "Freezing rain",
+            71: "Snow", 73: "Snow", 75: "Heavy snow", 77: "Snow grains",
+            80: "Rain showers", 81: "Rain showers", 82: "Heavy showers",
+            85: "Snow showers", 86: "Heavy snow showers", 95: "Thunderstorm",
+            96: "Thunderstorm", 99: "Thunderstorm",
+          }
+          setWeather({
+            temperature: Math.round(Number(data.current.temperature_2m)),
+            description: descriptions[code] || "Current weather",
+          })
+        } catch {
+          setWeatherError("Weather unavailable")
+        } finally {
+          setWeatherLoading(false)
+        }
+      },
+      () => {
+        setWeatherError("Allow location for local weather")
+        setWeatherLoading(false)
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 10 * 60 * 1000 },
+    )
+  }
   const sectionsRef = useRef<HTMLDivElement>(null)
 
   // Close the Sections dropdown on outside click or Escape.
@@ -60,9 +113,22 @@ export function SiteHeader() {
           <span className="hidden font-sans uppercase tracking-widest text-muted-foreground sm:block">
             {currentDateline()}
           </span>
-          <span className="font-sans uppercase tracking-widest text-accent">
-            Fortnightly Edition
-          </span>
+          <div className="flex items-center justify-center">
+            <button
+              type="button"
+              onClick={loadLocalWeather}
+              disabled={weatherLoading}
+              aria-label="Show weather for your location"
+              title={weatherError || "Get weather for your location"}
+              className="font-sans uppercase tracking-widest text-accent transition-colors hover:text-foreground disabled:opacity-60"
+            >
+              {weatherLoading
+                ? "Loading weather…"
+                : weather
+                  ? `${weather.temperature}°C · ${weather.description}`
+                  : weatherError || "Local weather"}
+            </button>
+          </div>
           <div className="flex items-center gap-4">
             <Link
               href="/about"
