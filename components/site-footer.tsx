@@ -6,7 +6,7 @@ export function SiteFooter() {
   return (
     <footer className="mt-16 border-t-2 border-foreground bg-secondary">
       <div className="mx-auto max-w-6xl px-4 py-12">
-        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_auto]">
           <div>
             <h2 className="font-serif text-2xl font-bold text-foreground">
               The Chancellor
@@ -25,10 +25,7 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2">
               {NAV_SECTIONS.slice(0, 6).map((s) => (
                 <li key={s.slug}>
-                  <Link
-                    href={`/category/${s.slug}`}
-                    className="font-sans text-sm text-muted-foreground transition-colors hover:text-accent"
-                  >
+                  <Link href={`/category/${s.slug}`} className="font-sans text-sm text-muted-foreground transition-colors hover:text-accent">
                     {s.name}
                   </Link>
                 </li>
@@ -41,40 +38,23 @@ export function SiteFooter() {
               The Paper
             </h3>
             <ul className="mt-4 space-y-2">
-              <li>
-                <Link
-                  href="/about"
-                  className="font-sans text-sm text-muted-foreground transition-colors hover:text-accent"
-                >
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/category/editorial"
-                  className="font-sans text-sm text-muted-foreground transition-colors hover:text-accent"
-                >
-                  Editorials
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/category/archive"
-                  className="font-sans text-sm text-muted-foreground transition-colors hover:text-accent"
-                >
-                  Archive
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="https://thechancellor.in"
-                  className="font-sans text-sm text-muted-foreground transition-colors hover:text-accent"
-                >
-                  Legacy Site
-                </a>
-              </li>
+              <li><Link href="/about" className="font-sans text-sm text-muted-foreground transition-colors hover:text-accent">About Us</Link></li>
+              <li><Link href="/category/editorial" className="font-sans text-sm text-muted-foreground transition-colors hover:text-accent">Editorials</Link></li>
+              <li><Link href="/category/archive" className="font-sans text-sm text-muted-foreground transition-colors hover:text-accent">Archive</Link></li>
+              <li><a href="https://thechancellor.in" className="font-sans text-sm text-muted-foreground transition-colors hover:text-accent">Legacy Site</a></li>
             </ul>
           </nav>
+
+          <div className="flex items-center justify-center md:justify-end md:pl-4">
+            <img
+              src="/himalayan-heritage-foundation.webp"
+              alt="Himalayan Heritage Foundation"
+              width="120"
+              height="120"
+              className="h-auto w-[76px] object-contain mix-blend-multiply sm:w-[92px] md:w-[108px] lg:w-[120px]"
+              loading="lazy"
+            />
+          </div>
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-border pt-6 sm:flex-row sm:items-center">
