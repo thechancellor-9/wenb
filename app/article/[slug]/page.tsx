@@ -14,6 +14,26 @@ import {
 
 export const dynamic = "force-dynamic"
 
+function prepareArticleBody(content: string, authorName: string) {
+  const paragraphs = [...content.matchAll(/<p\\b[^>]*>[\\s\\S]*?<\\/p>/gi)]
+  if (paragraphs.length === 0) return content
+
+  const plainText = (html: string) =>
+    html.replace(/<[^>]*>/g, "").replace(/&nbsp;|&#160;/gi, " ").trim()
+
+  const firstText = plainText(paragraphs[0][0])
+  const firstIsAuthor = firstText.toLocaleLowerCase() === authorName.trim().toLocaleLowerCase()
+  const openingParagraph = paragraphs[firstIsAuthor ? 1 : 0]
+  if (!openingParagraph) return content
+
+  const original = openingParagraph[0]
+  const marked = original.replace(/^<p\\b([^>]*)>/i, (_match, attrs) => {
+    const cleanAttrs = attrs.replace(/\\sclass=(["']).*?\\1/i, "")
+    return `<p${cleanAttrs} class="article-opening-paragraph">`
+  })
+  return content.replace(original, marked)
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -128,7 +148,7 @@ export default async function ArticlePage({
           {/* Body */}
           <div
             className={`article-body mt-8${article.title.startsWith("Dr. Syama Prasad Mookerjee: The Sentinel of Bharat’s Territorial & Civilisational Unity") ? " article-body-mookerjee" : ""}`}
-            dangerouslySetInnerHTML={{ __html: article.content.replace(/<img(?![^>]*\bloading=)[^>]*>/gi, (tag) => tag.replace("<img", '<img loading="lazy" decoding="async"')) }}
+            dangerouslySetInnerHTML={{ __html: prepareArticleBody(article.content, article.authorName).replace(/<img(?![^>]*\bloading=)[^>]*>/gi, (tag) => tag.replace("<img", '<img loading="lazy" decoding="async"')) }}
           />
 
           {/* Tags */}
