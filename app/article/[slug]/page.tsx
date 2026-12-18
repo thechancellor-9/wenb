@@ -15,20 +15,36 @@ import {
 export const dynamic = "force-dynamic"
 
 function prepareArticleBody(content: string, authorName: string) {
-  const paragraphs = [...content.matchAll(/<p\b[^>]*>[\s\S]*?<\/p>/gi)]
+  const paragraphs = [...content.matchAll(/<p\\b[^>]*>[\\s\\S]*?<\\/p>/gi)]
   if (paragraphs.length === 0) return content
 
   const plainText = (html: string) =>
-    html.replace(/<[^>]*>/g, "").replace(/&nbsp;|&#160;/gi, " ").trim()
+    html
+      .replace(/<[^>]*>/g, "")
+      .replace(/&nbsp;|&#160;/gi, " ")
+      .replace(/&amp;/gi, "&")
+      .replace(/\\s+/g, " ")
+      .trim()
 
   const firstText = plainText(paragraphs[0][0])
-  const firstIsAuthor = firstText.toLocaleLowerCase() === authorName.trim().toLocaleLowerCase()
-  const openingParagraph = paragraphs[firstIsAuthor ? 1 : 0]
+  const normalizedAuthor = authorName.replace(/\\s+/g, " ").trim().toLocaleLowerCase()
+  const normalizedFirst = firstText.replace(/^by\\s+/i, "").toLocaleLowerCase()
+
+  // Some WordPress stories include the author as the first paragraph of the body.
+  // Skip short, standalone bylines even when the WP account name differs.
+  const looksLikeByline =
+    normalizedFirst === normalizedAuthor ||
+    (firstText.length <= 60 &&
+      !/[.!?;:]/.test(firstText) &&
+      firstText === firstText.toLocaleUpperCase() &&
+      /[A-Z]/.test(firstText))
+
+  const openingParagraph = paragraphs[looksLikeByline ? 1 : 0]
   if (!openingParagraph) return content
 
   const original = openingParagraph[0]
-  const marked = original.replace(/^<p\b([^>]*)>/i, (_match, attrs) => {
-    const cleanAttrs = attrs.replace(/\sclass=(["']).*?\1/i, "")
+  const marked = original.replace(/^<p\\b([^>]*)>/i, (_match, attrs) => {
+    const cleanAttrs = attrs.replace(/\\sclass=(["']).*?\\1/i, "")
     return `<p${cleanAttrs} class="article-opening-paragraph">`
   })
   return content.replace(original, marked)
