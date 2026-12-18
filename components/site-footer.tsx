@@ -1,5 +1,12 @@
 import Link from "next/link"
+import { Facebook, Instagram } from "lucide-react"
 import { NAV_SECTIONS } from "@/lib/wordpress"
+
+const socialLinks = [
+  { name: "Facebook", href: "https://www.facebook.com/share/1APSKJyG4g/", icon: Facebook },
+  { name: "X", href: "https://x.com/TheChancelzqy", icon: null },
+  { name: "Instagram", href: "https://www.instagram.com/chancellor7881?igsh=MTBtdWc5aGhpaTFnNg==", icon: Instagram },
+]
 
 export function SiteFooter() {
   const year = new Date().getFullYear()
@@ -16,6 +23,26 @@ export function SiteFooter() {
               ideas from Bharat and the world. Independent journalism, published
               every fortnight.
             </p>
+            <div className="mt-5">
+              <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-foreground">
+                Follow The Chancellor
+              </h3>
+              <div className="mt-3 flex items-center gap-3">
+                {socialLinks.map(({ name, href, icon: Icon }) => (
+                  <a
+                    key={name}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`The Chancellor on ${name}`}
+                    title={name}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                  >
+                    {Icon ? <Icon size={19} strokeWidth={2} /> : <span className="text-lg font-bold">𝕏</span>}
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           <nav aria-label="Sections">
