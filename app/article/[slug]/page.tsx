@@ -15,23 +15,24 @@ import {
 export const dynamic = "force-dynamic"
 
 function prepareArticleBody(content: string, authorName: string) {
-  // WordPress sometimes repeats the byline as the first paragraph in post content.
-  // Remove that exact byline only; do not skip short or uppercase opening paragraphs.
   const paragraphs = [...content.matchAll(/<p\b[^>]*>[\s\S]*?<\/p>/gi)]
   const normalize = (value: string) =>
-    value.replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/gi, " ")
-      .replace(/&amp;/gi, "&").replace(/&#8217;|&rsquo;/gi, "'")
-      .replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase()
+    value.replace(/<[^>]*>/g, " ")
+      .replace(/&nbsp;|&#160;/gi, " ")
+      .replace(/&amp;/gi, "&")
+      .replace(/&#8217;|&rsquo;/gi, "'")
+      .replace(/[^\p{L}\p{N}]+/gu, "")
+      .toLowerCase()
 
-  let target = paragraphs[0]
-  if (target) {
-    const firstText = normalize(target[0])
-    const authorText = normalize(authorName)
-    const bylineText = normalize(target[0].replace(/<[^>]*>/g, "").replace(/^\s*by\s+/i, ""))
-    if (firstText === authorText || bylineText === authorText) {
-      target = paragraphs[1]
-    }
-  }
+  const author = normalize(authorName)
+  const authorIndex = paragraphs.findIndex(([html]) => {
+    const text = normalize(html)
+    return text === author || text === normalize(html.replace(/<[^>]*>/g, "").replace(/^\s*by\s+/i, ""))
+  })
+
+  // If WordPress repeats the headline/byline inside the body, the opening
+  // paragraph is the first paragraph after the author's byline.
+  const target = authorIndex >= 0 ? paragraphs[authorIndex + 1] : paragraphs[0]
   if (!target) return content
 
   const original = target[0]
