@@ -14,7 +14,7 @@ import {
 
 export const dynamic = "force-dynamic"
 
-function prepareArticleBody(content: string, authorName: string) {
+function prepareArticleBody(content: string, authorName: string, openingStartsWith?: string) {
   const paragraphs = [...content.matchAll(/<p\b[^>]*>[\s\S]*?<\/p>/gi)]
   if (paragraphs.length === 0) return content
 
@@ -39,7 +39,10 @@ function prepareArticleBody(content: string, authorName: string) {
       firstText === firstText.toLocaleUpperCase() &&
       /[A-Z]/.test(firstText))
 
-  const openingParagraph = paragraphs[looksLikeByline ? 1 : 0]
+  const preferredOpening = openingStartsWith
+    ? paragraphs.find((paragraph) => plainText(paragraph[0]).toLocaleLowerCase().startsWith(openingStartsWith.toLocaleLowerCase()))
+    : undefined
+  const openingParagraph = preferredOpening || paragraphs[looksLikeByline ? 1 : 0]
   if (!openingParagraph) return content
 
   const original = openingParagraph[0]
@@ -164,7 +167,7 @@ export default async function ArticlePage({
           {/* Body */}
           <div
             className={`article-body mt-8${article.title.startsWith("Dr. Syama Prasad Mookerjee: The Sentinel of Bharat’s Territorial & Civilisational Unity") ? " article-body-mookerjee" : ""}`}
-            dangerouslySetInnerHTML={{ __html: (article.slug === "mata-kheer-bhawani-where-the-goddess-speaks-in-colours" ? prepareArticleBody(article.content, article.authorName).replace(/<p\b[^>]*>(?:(?!<\/p>)[\s\S])*?Design Suggestions(?:(?!<\/p>)[\s\S])*?<\/p>/i, "") : prepareArticleBody(article.content, article.authorName)).replace(/<img(?![^>]*\bloading=)[^>]*>/gi, (tag) => tag.replace("<img", '<img loading="lazy" decoding="async"')) }}
+            dangerouslySetInnerHTML={{ __html: (article.slug === "mata-kheer-bhawani-where-the-goddess-speaks-in-colours" ? prepareArticleBody(article.content, article.authorName).replace(/<p\b[^>]*>(?:(?!<\/p>)[\s\S])*?Design Suggestions(?:(?!<\/p>)[\s\S])*?<\/p>/i, "") : prepareArticleBody(article.content, article.authorName, article.slug === "crisis-in-pojk" ? "Pakistan Occupied" : undefined)).replace(/<img(?![^>]*\bloading=)[^>]*>/gi, (tag) => tag.replace("<img", '<img loading="lazy" decoding="async"')) }}
           />
 
           {/* Tags */}
