@@ -1,11 +1,10 @@
 import Link from "next/link"
-import { Facebook, Instagram } from "lucide-react"
 import { NAV_SECTIONS } from "@/lib/wordpress"
 
 const socialLinks = [
-  { name: "Facebook", href: "https://www.facebook.com/share/1APSKJyG4g/", icon: Facebook },
-  { name: "X", href: "https://x.com/TheChancelzqy", icon: null },
-  { name: "Instagram", href: "https://www.instagram.com/chancellor7881?igsh=MTBtdWc5aGhpaTFnNg==", icon: Instagram },
+  { name: "Facebook", href: "https://www.facebook.com/share/1APSKJyG4g/", mark: "f" },
+  { name: "X", href: "https://x.com/TheChancelzqy", mark: "𝕏" },
+  { name: "Instagram", href: "https://www.instagram.com/chancellor7881?igsh=MTBtdWc5aGhpaTFnNg==", mark: "◎" },
 ]
 
 export function SiteFooter() {
@@ -28,7 +27,7 @@ export function SiteFooter() {
                 Follow The Chancellor
               </h3>
               <div className="mt-3 flex items-center gap-3">
-                {socialLinks.map(({ name, href, icon: Icon }) => (
+                {socialLinks.map(({ name, href, mark }) => (
                   <a
                     key={name}
                     href={href}
@@ -38,7 +37,7 @@ export function SiteFooter() {
                     title={name}
                     className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                   >
-                    {Icon ? <Icon size={19} strokeWidth={2} /> : <span className="text-lg font-bold">𝕏</span>}
+                    <span className="text-xl font-bold" aria-hidden="true">{mark}</span>
                   </a>
                 ))}
               </div>
