@@ -87,12 +87,12 @@ export default async function ArticlePage({
                 {article.authorSlug ? (
                   <Link
                     href={`/author/${article.authorSlug}`}
-                    className="font-semibold hover:text-accent"
+                    className="font-bold uppercase tracking-wide"
                   >
                     {article.authorName}
                   </Link>
                 ) : (
-                  <span className="font-semibold">{article.authorName}</span>
+                  <span className="font-bold uppercase tracking-wide">{article.authorName}</span>
                 )}
               </p>
               <span className="text-muted-foreground" aria-hidden="true">
