@@ -6,7 +6,7 @@ export function SiteFooter() {
   return (
     <footer className="mt-16 border-t-2 border-foreground bg-secondary">
       <div className="mx-auto max-w-6xl px-4 py-12">
-        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_auto]">
+        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
             <h2 className="font-serif text-2xl font-bold text-foreground">
               The Chancellor
@@ -75,15 +75,6 @@ export function SiteFooter() {
               </li>
             </ul>
           </nav>
-
-          <div className="flex justify-end md:pl-4">
-            <img
-              src="/himalayan-heritage-foundation.webp"
-              alt="Himalayan Heritage Foundation"
-              className="h-auto w-[88px] object-contain sm:w-[100px] md:w-[112px] lg:w-[120px]"
-              loading="lazy"
-            />
-          </div>
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-border pt-6 sm:flex-row sm:items-center">
