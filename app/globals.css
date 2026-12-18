@@ -228,8 +228,7 @@
 }
 
 /* Consistent editorial drop cap on the opening story paragraph. */
-.article-body > p:first-of-type::first-letter,
-.article-body > div:first-child > p:first-of-type::first-letter {
+.article-body .article-opening-paragraph::first-letter {
   font-family: var(--font-serif);
   font-weight: 600;
   float: left;
