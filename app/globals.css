@@ -220,9 +220,16 @@
 .article-body strong {
   font-weight: 600;
 }
-/* Consistent editorial drop cap: apply it to the first story paragraph.
-   The author byline is rendered separately in the article header. */
-.article-body > p:first-of-type::first-letter {
+/* Remove WordPress yellow marker styling from author names and inline marks. */
+.article-body mark {
+  background: transparent !important;
+  color: inherit;
+  padding: 0;
+}
+
+/* Consistent editorial drop cap on the opening story paragraph. */
+.article-body > p:first-of-type::first-letter,
+.article-body > div:first-child > p:first-of-type::first-letter {
   font-family: var(--font-serif);
   font-weight: 600;
   float: left;
