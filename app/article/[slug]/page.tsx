@@ -16,23 +16,34 @@ export const dynamic = "force-dynamic"
 
 function prepareArticleBody(content: string, authorName: string) {
   const paragraphs = [...content.matchAll(/<p\b[^>]*>[\s\S]*?<\/p>/gi)]
-  const normalize = (value: string) =>
-    value.replace(/<[^>]*>/g, " ")
+  const plainText = (html: string) =>
+    html.replace(/<[^>]*>/g, " ")
       .replace(/&nbsp;|&#160;/gi, " ")
       .replace(/&amp;/gi, "&")
       .replace(/&#8217;|&rsquo;/gi, "'")
-      .replace(/[^\p{L}\p{N}]+/gu, "")
-      .toLowerCase()
+      .replace(/\s+/g, " ").trim()
+  const normalize = (value: string) =>
+    value.replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase()
 
+  const first = paragraphs[0]
+  const firstText = first ? plainText(first[0]) : ""
   const author = normalize(authorName)
-  const authorIndex = paragraphs.findIndex(([html]) => {
-    const text = normalize(html)
-    return text === author || text === normalize(html.replace(/<[^>]*>/g, "").replace(/^\s*by\s+/i, ""))
-  })
+  const firstNormalized = normalize(firstText)
+  const looksLikeByline =
+    firstText.length > 0 &&
+    firstText.length <= 80 &&
+    firstText === firstText.toLocaleUpperCase() &&
+    /\p{L}/u.test(firstText)
 
-  // If WordPress repeats the headline/byline inside the body, the opening
-  // paragraph is the first paragraph after the author's byline.
-  const target = authorIndex >= 0 ? paragraphs[authorIndex + 1] : paragraphs[0]
+  // A standalone author line in WordPress may differ from the WP account
+  // author name. Skip that line, then apply the drop cap to the next paragraph.
+  const firstIsByline =
+    !!first &&
+    (firstNormalized === author ||
+      firstNormalized === normalize(firstText.replace(/^by\s+/i, "")) && !!author ||
+      looksLikeByline)
+
+  const target = firstIsByline ? paragraphs[1] : first
   if (!target) return content
 
   const original = target[0]
