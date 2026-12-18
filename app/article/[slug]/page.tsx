@@ -14,13 +14,27 @@ import {
 
 export const dynamic = "force-dynamic"
 
-function prepareArticleBody(content: string) {
-  // The article body begins after the author line in the page layout.
-  // Always apply the drop cap to the first paragraph of the article body.
-  const firstParagraph = content.match(/<p\b[^>]*>[\s\S]*?<\/p>/i)
-  if (!firstParagraph) return content
+function prepareArticleBody(content: string, authorName: string) {
+  // WordPress sometimes repeats the byline as the first paragraph in post content.
+  // Remove that exact byline only; do not skip short or uppercase opening paragraphs.
+  const paragraphs = [...content.matchAll(/<p\b[^>]*>[\s\S]*?<\/p>/gi)]
+  const normalize = (value: string) =>
+    value.replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/gi, " ")
+      .replace(/&amp;/gi, "&").replace(/&#8217;|&rsquo;/gi, "'")
+      .replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase()
 
-  const original = firstParagraph[0]
+  let target = paragraphs[0]
+  if (target) {
+    const firstText = normalize(target[0])
+    const authorText = normalize(authorName)
+    const bylineText = normalize(target[0].replace(/<[^>]*>/g, "").replace(/^\s*by\s+/i, ""))
+    if (firstText === authorText || bylineText === authorText) {
+      target = paragraphs[1]
+    }
+  }
+  if (!target) return content
+
+  const original = target[0]
   const marked = original.replace(/^<p\b([^>]*)>/i, (_match, attrs) => {
     const cleanAttrs = attrs.replace(/\sclass=(["']).*?\1/i, "")
     return `<p${cleanAttrs} class="article-opening-paragraph">`
@@ -141,7 +155,7 @@ export default async function ArticlePage({
           {/* Body */}
           <div
             className={`article-body mt-8${article.title.startsWith("Dr. Syama Prasad Mookerjee: The Sentinel of Bharat’s Territorial & Civilisational Unity") ? " article-body-mookerjee" : ""}`}
-            dangerouslySetInnerHTML={{ __html: (article.slug === "mata-kheer-bhawani-where-the-goddess-speaks-in-colours" ? prepareArticleBody(article.content).replace(/<p\b[^>]*>(?:(?!<\/p>)[\s\S])*?Design Suggestions(?:(?!<\/p>)[\s\S])*?<\/p>/i, "") : prepareArticleBody(article.content)).replace(/<img(?![^>]*\bloading=)[^>]*>/gi, (tag) => tag.replace("<img", '<img loading="lazy" decoding="async"')) }}
+            dangerouslySetInnerHTML={{ __html: (article.slug === "mata-kheer-bhawani-where-the-goddess-speaks-in-colours" ? prepareArticleBody(article.content, article.authorName).replace(/<p\b[^>]*>(?:(?!<\/p>)[\s\S])*?Design Suggestions(?:(?!<\/p>)[\s\S])*?<\/p>/i, "") : prepareArticleBody(article.content, article.authorName)).replace(/<img(?![^>]*\bloading=)[^>]*>/gi, (tag) => tag.replace("<img", '<img loading="lazy" decoding="async"')) }}
           />
 
           {/* Tags */}
