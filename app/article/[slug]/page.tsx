@@ -14,6 +14,13 @@ import {
 
 export const dynamic = "force-dynamic"
 
+function removeDesignSuggestions(content: string) {
+  // Editorial production notes are appended after the article; remove the
+  // complete section beginning at its Design Suggestions heading.
+  const heading = /<h[1-6]\b[^>]*>[\s\S]*?Design\s+Suggestions\s*:?[^<]*<\/h[1-6]>/i.exec(content)
+  return heading ? content.slice(0, heading.index) : content
+}
+
 function prepareArticleBody(content: string, authorName: string) {
   const paragraphs = [...content.matchAll(/<p\b[^>]*>[\s\S]*?<\/p>/gi)]
   const plainText = (html: string) =>
@@ -163,7 +170,7 @@ export default async function ArticlePage({
           {/* Body */}
           <div
             className={`article-body mt-8${article.title.startsWith("Dr. Syama Prasad Mookerjee: The Sentinel of Bharat’s Territorial & Civilisational Unity") ? " article-body-mookerjee" : ""}`}
-            dangerouslySetInnerHTML={{ __html: (article.slug === "mata-kheer-bhawani-where-the-goddess-speaks-in-colours" ? prepareArticleBody(article.content, article.authorName).replace(/<p\b[^>]*>(?:(?!<\/p>)[\s\S])*?Design Suggestions(?:(?!<\/p>)[\s\S])*?<\/p>/i, "") : prepareArticleBody(article.content, article.authorName)).replace(/<img(?![^>]*\bloading=)[^>]*>/gi, (tag) => tag.replace("<img", '<img loading="lazy" decoding="async"')) }}
+            dangerouslySetInnerHTML={{ __html: prepareArticleBody(article.slug === "mata-kheer-bhawani-where-the-goddess-speaks-in-colours" ? removeDesignSuggestions(article.content) : article.content, article.authorName).replace(/<img(?![^>]*\bloading=)[^>]*>/gi, (tag) => tag.replace("<img", '<img loading="lazy" decoding="async"')) }}
           />
 
           {/* Tags */}
