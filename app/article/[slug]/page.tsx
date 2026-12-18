@@ -25,25 +25,21 @@ function prepareArticleBody(content: string, authorName: string) {
   const normalize = (value: string) =>
     value.replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase()
 
-  const first = paragraphs[0]
-  const firstText = first ? plainText(first[0]) : ""
   const author = normalize(authorName)
-  const firstNormalized = normalize(firstText)
-  const looksLikeByline =
-    firstText.length > 0 &&
-    firstText.length <= 80 &&
-    firstText === firstText.toLocaleUpperCase() &&
-    /\p{L}/u.test(firstText)
+  // The WordPress body can repeat the headline first, then the byline.
+  // Find the standalone uppercase byline near the beginning, not just p[0].
+  const bylineIndex = paragraphs.slice(0, 5).findIndex(([html]) => {
+    const value = plainText(html)
+    const normalized = normalize(value)
+    const standaloneUppercase =
+      value.length > 0 &&
+      value.length <= 100 &&
+      value === value.toLocaleUpperCase() &&
+      /\p{L}/u.test(value)
+    return normalized === author || standaloneUppercase
+  })
 
-  // A standalone author line in WordPress may differ from the WP account
-  // author name. Skip that line, then apply the drop cap to the next paragraph.
-  const firstIsByline =
-    !!first &&
-    (firstNormalized === author ||
-      firstNormalized === normalize(firstText.replace(/^by\s+/i, "")) && !!author ||
-      looksLikeByline)
-
-  const target = firstIsByline ? paragraphs[1] : first
+  const target = bylineIndex >= 0 ? paragraphs[bylineIndex + 1] : paragraphs[0]
   if (!target) return content
 
   const original = target[0]
