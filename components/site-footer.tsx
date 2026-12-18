@@ -18,9 +18,9 @@ export function SiteFooter() {
               The Chancellor
             </h2>
             <p className="mt-3 max-w-sm font-serif text-[0.95rem] leading-relaxed text-muted-foreground">
-              A fortnightly review of politics, geopolitics, history, culture and
-              ideas from Bharat and the world. Independent journalism, published
-              every fortnight.
+              <em>The Chancellor</em> is a fortnightly newspaper covering politics,
+              geopolitics, history, culture, and ideas from around the world—independent
+              journalism with a global perspective.
             </p>
             <div className="mt-5">
               <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-foreground">
