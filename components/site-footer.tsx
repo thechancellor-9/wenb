@@ -81,9 +81,6 @@ export function SiteFooter() {
           <p className="font-sans text-xs uppercase tracking-widest text-muted-foreground">
             &copy; {year} The Chancellor. All rights reserved.
           </p>
-          <p className="font-sans text-xs uppercase tracking-widest text-muted-foreground">
-            Published fortnightly
-          </p>
         </div>
       </div>
     </footer>
