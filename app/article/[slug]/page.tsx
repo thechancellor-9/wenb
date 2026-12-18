@@ -15,7 +15,7 @@ import {
 export const dynamic = "force-dynamic"
 
 function prepareArticleBody(content: string, authorName: string) {
-  const paragraphs = [...content.matchAll(/<p\\b[^>]*>[\\s\\S]*?<\\/p>/gi)]
+  const paragraphs = [...content.matchAll(/<p\b[^>]*>[\s\S]*?<\/p>/gi)]
   if (paragraphs.length === 0) return content
 
   const plainText = (html: string) =>
@@ -23,12 +23,12 @@ function prepareArticleBody(content: string, authorName: string) {
       .replace(/<[^>]*>/g, "")
       .replace(/&nbsp;|&#160;/gi, " ")
       .replace(/&amp;/gi, "&")
-      .replace(/\\s+/g, " ")
+      .replace(/\s+/g, " ")
       .trim()
 
   const firstText = plainText(paragraphs[0][0])
-  const normalizedAuthor = authorName.replace(/\\s+/g, " ").trim().toLocaleLowerCase()
-  const normalizedFirst = firstText.replace(/^by\\s+/i, "").toLocaleLowerCase()
+  const normalizedAuthor = authorName.replace(/\s+/g, " ").trim().toLocaleLowerCase()
+  const normalizedFirst = firstText.replace(/^by\s+/i, "").toLocaleLowerCase()
 
   // Some WordPress stories include the author as the first paragraph of the body.
   // Skip short, standalone bylines even when the WP account name differs.
@@ -43,8 +43,8 @@ function prepareArticleBody(content: string, authorName: string) {
   if (!openingParagraph) return content
 
   const original = openingParagraph[0]
-  const marked = original.replace(/^<p\\b([^>]*)>/i, (_match, attrs) => {
-    const cleanAttrs = attrs.replace(/\\sclass=(["']).*?\\1/i, "")
+  const marked = original.replace(/^<p\b([^>]*)>/i, (_match, attrs) => {
+    const cleanAttrs = attrs.replace(/\sclass=(["']).*?\1/i, "")
     return `<p${cleanAttrs} class="article-opening-paragraph">`
   })
   return content.replace(original, marked)
