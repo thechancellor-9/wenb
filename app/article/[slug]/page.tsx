@@ -14,45 +14,19 @@ import {
 
 export const dynamic = "force-dynamic"
 
-function prepareArticleBody(content: string, authorName: string, openingStartsWith?: string) {
-  const paragraphs = [...content.matchAll(/<p\b[^>]*>[\s\S]*?<\/p>/gi)]
-  if (paragraphs.length === 0) return content
+function prepareArticleBody(content: string) {
+  // The article body begins after the author line in the page layout.
+  // Always apply the drop cap to the first paragraph of the article body.
+  const firstParagraph = content.match(/<p\b[^>]*>[\s\S]*?<\/p>/i)
+  if (!firstParagraph) return content
 
-  const plainText = (html: string) =>
-    html
-      .replace(/<[^>]*>/g, "")
-      .replace(/&nbsp;|&#160;/gi, " ")
-      .replace(/&amp;/gi, "&")
-      .replace(/\s+/g, " ")
-      .trim()
-
-  const firstText = plainText(paragraphs[0][0])
-  const normalizedAuthor = authorName.replace(/\s+/g, " ").trim().toLocaleLowerCase()
-  const normalizedFirst = firstText.replace(/^by\s+/i, "").toLocaleLowerCase()
-
-  // Some WordPress stories include the author as the first paragraph of the body.
-  // Skip short, standalone bylines even when the WP account name differs.
-  const looksLikeByline =
-    normalizedFirst === normalizedAuthor ||
-    (firstText.length <= 60 &&
-      !/[.!?;:]/.test(firstText) &&
-      firstText === firstText.toLocaleUpperCase() &&
-      /[A-Z]/.test(firstText))
-
-  const preferredOpening = openingStartsWith
-    ? paragraphs.find((paragraph) => plainText(paragraph[0]).toLocaleLowerCase().startsWith(openingStartsWith.toLocaleLowerCase()))
-    : undefined
-  const openingParagraph = preferredOpening || paragraphs[looksLikeByline ? 1 : 0]
-  if (!openingParagraph) return content
-
-  const original = openingParagraph[0]
+  const original = firstParagraph[0]
   const marked = original.replace(/^<p\b([^>]*)>/i, (_match, attrs) => {
     const cleanAttrs = attrs.replace(/\sclass=(["']).*?\1/i, "")
-    return `<p${cleanAttrs} class="article-opening-paragraph">`
+    return \`<p\${cleanAttrs} class="article-opening-paragraph">\`
   })
   return content.replace(original, marked)
 }
-
 export async function generateMetadata({
   params,
 }: {
@@ -167,7 +141,7 @@ export default async function ArticlePage({
           {/* Body */}
           <div
             className={`article-body mt-8${article.title.startsWith("Dr. Syama Prasad Mookerjee: The Sentinel of Bharat’s Territorial & Civilisational Unity") ? " article-body-mookerjee" : ""}`}
-            dangerouslySetInnerHTML={{ __html: (article.slug === "mata-kheer-bhawani-where-the-goddess-speaks-in-colours" ? prepareArticleBody(article.content, article.authorName).replace(/<p\b[^>]*>(?:(?!<\/p>)[\s\S])*?Design Suggestions(?:(?!<\/p>)[\s\S])*?<\/p>/i, "") : prepareArticleBody(article.content, article.authorName, article.slug === "crisis-in-pojk" ? "Pakistan Occupied" : undefined)).replace(/<img(?![^>]*\bloading=)[^>]*>/gi, (tag) => tag.replace("<img", '<img loading="lazy" decoding="async"')) }}
+            dangerouslySetInnerHTML={{ __html: (article.slug === "mata-kheer-bhawani-where-the-goddess-speaks-in-colours" ? prepareArticleBody(article.content).replace(/<p\b[^>]*>(?:(?!<\/p>)[\s\S])*?Design Suggestions(?:(?!<\/p>)[\s\S])*?<\/p>/i, "") : prepareArticleBody(article.content)).replace(/<img(?![^>]*\bloading=)[^>]*>/gi, (tag) => tag.replace("<img", '<img loading="lazy" decoding="async"')) }}
           />
 
           {/* Tags */}
