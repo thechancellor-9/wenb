@@ -220,18 +220,9 @@
 .article-body strong {
   font-weight: 600;
 }
-/* Keep the author byline plain and bold; place the drop cap on the
-   opening story paragraph immediately after the byline. */
-.article-body > p:first-of-type {
-  font-weight: 700;
-}
+/* Consistent editorial drop cap: apply it to the first story paragraph.
+   The author byline is rendered separately in the article header. */
 .article-body > p:first-of-type::first-letter {
-  float: none;
-  font: inherit;
-  padding: 0;
-  color: inherit;
-}
-.article-body > p:nth-of-type(2)::first-letter {
   font-family: var(--font-serif);
   font-weight: 600;
   float: left;
