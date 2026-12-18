@@ -5,6 +5,7 @@ const socialLinks = [
   { name: "Facebook", href: "https://www.facebook.com/share/1APSKJyG4g/", mark: "f" },
   { name: "X", href: "https://x.com/TheChancelzqy", mark: "𝕏" },
   { name: "Instagram", href: "https://www.instagram.com/chancellor7881?igsh=MTBtdWc5aGhpaTFnNg==", mark: "◎" },
+  { name: "YouTube", href: "https://www.youtube.com/@TheChancellor-f6x", mark: "▶" },
 ]
 
 export function SiteFooter() {
