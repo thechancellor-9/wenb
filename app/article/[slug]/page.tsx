@@ -23,7 +23,7 @@ function prepareArticleBody(content: string) {
   const original = firstParagraph[0]
   const marked = original.replace(/^<p\b([^>]*)>/i, (_match, attrs) => {
     const cleanAttrs = attrs.replace(/\sclass=(["']).*?\1/i, "")
-    return \`<p\${cleanAttrs} class="article-opening-paragraph">\`
+    return `<p${cleanAttrs} class="article-opening-paragraph">`
   })
   return content.replace(original, marked)
 }
