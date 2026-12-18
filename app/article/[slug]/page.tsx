@@ -15,7 +15,7 @@ import {
 export const dynamic = "force-dynamic"
 
 function prepareArticleBody(content: string, authorName: string) {
-  const paragraphs = [...content.matchAll(/<p\\b[^>]*>[\\s\\S]*?<\\/p>/gi)]
+  const paragraphs = [...content.matchAll(/<p\b[^>]*>[\s\S]*?<\/p>/gi)]
   if (paragraphs.length === 0) return content
 
   const plainText = (html: string) =>
@@ -27,8 +27,8 @@ function prepareArticleBody(content: string, authorName: string) {
   if (!openingParagraph) return content
 
   const original = openingParagraph[0]
-  const marked = original.replace(/^<p\\b([^>]*)>/i, (_match, attrs) => {
-    const cleanAttrs = attrs.replace(/\\sclass=(["']).*?\\1/i, "")
+  const marked = original.replace(/^<p\b([^>]*)>/i, (_match, attrs) => {
+    const cleanAttrs = attrs.replace(/\sclass=(["']).*?\1/i, "")
     return `<p${cleanAttrs} class="article-opening-paragraph">`
   })
   return content.replace(original, marked)
