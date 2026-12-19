@@ -4,7 +4,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
-import { Menu, X, Search, ChevronDown } from "lucide-react"
+import { Menu, X, Search, ChevronDown, Languages } from "lucide-react"
 import { NAV_SECTIONS } from "@/lib/wordpress"
 import { LatestTicker } from "@/components/latest-ticker"
 
@@ -23,6 +23,7 @@ export function SiteHeader() {
   const [searchOpen, setSearchOpen] = useState(false)
   const [sectionsOpen, setSectionsOpen] = useState(false)
   const [query, setQuery] = useState("")
+  const [language, setLanguage] = useState("en")
   const sectionsRef = useRef<HTMLDivElement>(null)
 
   // Close the Sections dropdown on outside click or Escape.
@@ -52,6 +53,14 @@ export function SiteHeader() {
     router.push(`/search?q=${encodeURIComponent(q)}`)
   }
 
+  function changeLanguage(nextLanguage: string) {
+    setLanguage(nextLanguage)
+    if (nextLanguage === "en") return
+    const currentUrl = window.location.href
+    const translatedUrl = `https://translate.google.com/translate?sl=auto&tl=${nextLanguage}&u=${encodeURIComponent(currentUrl)}`
+    window.location.assign(translatedUrl)
+  }
+
   return (
     <header className="border-b-2 border-foreground bg-background">
       {/* Top utility bar */}
@@ -60,7 +69,21 @@ export function SiteHeader() {
           <span className="hidden font-sans uppercase tracking-widest text-muted-foreground sm:block">
             {currentDateline()}
           </span>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
+            <label className="flex items-center gap-1.5 text-muted-foreground" aria-label="Choose language">
+              <Languages className="h-4 w-4" />
+              <select
+                value={language}
+                onChange={(e) => changeLanguage(e.target.value)}
+                className="max-w-[112px] bg-transparent font-sans text-xs text-foreground outline-none"
+                aria-label="Choose language"
+              >
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="es">Español</option>
+                <option value="ur">اردو</option>
+              </select>
+            </label>
             <button
               type="button"
               aria-label="Toggle search"
