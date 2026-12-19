@@ -57,7 +57,7 @@ export function SiteHeader() {
     setLanguage(nextLanguage)
     if (nextLanguage === "en") return
     const currentUrl = window.location.href
-    const translatedUrl = `https://translate.google.com/translate?sl=auto&tl=${nextLanguage}&u=${encodeURIComponent(currentUrl)}`
+    const translatedUrl = `https://translate.google.com/translate?sl=en&tl=${nextLanguage}&u=${encodeURIComponent(currentUrl)}`
     window.location.assign(translatedUrl)
   }
 
