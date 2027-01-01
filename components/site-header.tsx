@@ -81,6 +81,15 @@ export function SiteHeader() {
             {currentDateline()}
           </span>
           <div className="flex items-center gap-3">
+            <label className="flex items-center gap-1 text-muted-foreground">
+              <Languages className="h-4 w-4" />
+              <select value={language} onChange={(e) => setLanguage(e.target.value)} aria-label="Choose language" className="max-w-[108px] bg-transparent font-sans text-xs text-foreground outline-none">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="es">Español</option>
+                <option value="ur">اردو</option>
+              </select>
+            </label>
             <button
               type="button"
               aria-label="Toggle search"
@@ -141,7 +150,7 @@ export function SiteHeader() {
               type="submit"
               className="font-sans text-xs font-semibold uppercase tracking-widest text-accent"
             >
-              Go
+              {t.go}
             </button>
           </form>
         </div>
@@ -154,7 +163,7 @@ export function SiteHeader() {
             href="/"
             className="font-sans text-[0.78rem] font-semibold uppercase tracking-wider text-foreground transition-colors hover:text-accent"
           >
-            Home
+            {t.home}
           </Link>
 
           {/* Sections dropdown */}
@@ -166,7 +175,7 @@ export function SiteHeader() {
               onClick={() => setSectionsOpen((v) => !v)}
               className="flex items-center gap-1 font-sans text-[0.78rem] font-semibold uppercase tracking-wider text-foreground transition-colors hover:text-accent"
             >
-              Sections
+              {t.sections}
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform ${sectionsOpen ? "rotate-180" : ""}`}
               />
@@ -191,7 +200,7 @@ export function SiteHeader() {
             href="/about"
             className="font-sans text-[0.78rem] font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-accent"
           >
-            About
+            {t.about}
           </Link>
         </div>
 
@@ -203,7 +212,7 @@ export function SiteHeader() {
               onClick={() => setMenuOpen(false)}
               className="border-t border-border px-4 py-3 font-sans text-sm font-semibold uppercase tracking-wider text-foreground"
             >
-              Home
+              {t.home}
             </Link>
             <p className="border-t border-border bg-secondary px-4 py-2 font-sans text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               Sections
@@ -223,7 +232,7 @@ export function SiteHeader() {
               onClick={() => setMenuOpen(false)}
               className="border-t border-border px-4 py-3 font-sans text-sm font-semibold uppercase tracking-wider text-foreground"
             >
-              About
+              {t.about}
             </Link>
           </div>
         )}
