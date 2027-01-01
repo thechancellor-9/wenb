@@ -154,7 +154,7 @@ export default async function ArticlePage({
             <figure className="mt-8">
               <WPImage
                 src={article.imageUrl}
-                alt={article.imageAlt || article.title}
+                alt={article.imageAlt || article.imageCaption || article.title}
                 className="h-auto w-full object-cover"
                 priority
                 sizes="(max-width: 768px) 100vw, 768px"
