@@ -17,7 +17,7 @@ export const revalidate = 60
 
 function HomeHero({ lead, latest }: { lead: Article; latest: Article[] }) {
   return (
-    <section className="border-b border-border py-8">
+    <section aria-label="Top stories" className="border-b border-border py-8">
       <div className="grid gap-8 lg:grid-cols-[2fr_1fr]">
         {/* Lead story */}
         <article className="lg:pr-8">
@@ -60,7 +60,7 @@ function HomeHero({ lead, latest }: { lead: Article; latest: Article[] }) {
         </article>
 
         {/* Latest rail */}
-        <aside className="lg:border-l lg:border-border lg:pl-8">
+        <aside aria-label="The latest stories" className="lg:border-l lg:border-border lg:pl-8">
           <h2 className="mb-2 border-b-2 border-accent pb-2 font-sans text-sm font-bold uppercase tracking-widest text-foreground">
             The Latest
           </h2>
@@ -97,7 +97,7 @@ export default async function HomePage() {
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4">
+      <main id="main-content" tabIndex={-1} aria-label="Main content" className="mx-auto w-full max-w-6xl flex-1 px-4">
         {lead ? (
           <>
             <HomeHero lead={lead} latest={latest} />
