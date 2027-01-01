@@ -31,6 +31,18 @@ export function SiteHeader() {
     ur: { home: "صفحۂ اول", sections: "شعبے", about: "ہمارے بارے میں", search: "دی چانسلر میں تلاش کریں…", go: "تلاش" },
   } as const
   const t = copy[language as keyof typeof copy]
+  const sectionNames: Record<string, Record<string, string>> = {
+    "cover-story": { hi: "मुख्य कहानी", es: "Reportaje principal", ur: "سرورق کی کہانی" },
+    editorial: { hi: "संपादकीय", es: "Editorial", ur: "اداریہ" },
+    "op-ed": { hi: "विचार", es: "Opinión", ur: "رائے" },
+    "geo-politics": { hi: "भू-राजनीति", es: "Geopolítica", ur: "جغرافیائی سیاست" },
+    spirituality: { hi: "अध्यात्म", es: "Espiritualidad", ur: "روحانیت" },
+    "unsung-heroes": { hi: "अनसुने नायक", es: "Héroes olvidados", ur: "گمنام ہیرو" },
+    "book-review": { hi: "पुस्तक समीक्षा", es: "Reseñas de libros", ur: "کتابوں پر تبصرہ" },
+    archive: { hi: "अभिलेखागार", es: "Archivo", ur: "آرکائیو" },
+  }
+  const sectionLabel = (slug: string, fallback: string) =>
+    sectionNames[slug]?.[language] || fallback
   const sectionsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -190,7 +202,7 @@ export function SiteHeader() {
                     onClick={() => setSectionsOpen(false)}
                     className="block border-b border-border px-4 py-2.5 font-sans text-[0.78rem] font-medium uppercase tracking-wider text-muted-foreground transition-colors last:border-b-0 hover:bg-secondary hover:text-accent"
                   >
-                    {s.name}
+                    {sectionLabel(s.slug, s.name)}
                   </Link>
                 ))}
               </div>
