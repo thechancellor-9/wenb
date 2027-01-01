@@ -1,9 +1,47 @@
+"use client"
+
 import Link from "next/link"
 import { WPImage } from "@/components/wp-image"
 import type { Article } from "@/lib/wordpress"
-import { formatDate } from "@/lib/wordpress"
+import { useEffect, useState } from "react"
+
+const ui = {
+  en: { by: "By" },
+  hi: { by: "लेखक" },
+  es: { by: "Por" },
+  ur: { by: "تحریر" },
+} as const
+const categoryNames: Record<string, Record<string, string>> = {
+  "cover-story": { hi: "मुख्य कहानी", es: "Reportaje principal", ur: "سرورق کی کہانی" },
+  editorial: { hi: "संपादकीय", es: "Editorial", ur: "اداریہ" },
+  "op-ed": { hi: "विचार", es: "Opinión", ur: "رائے" },
+  "geo-politics": { hi: "भू-राजनीति", es: "Geopolítica", ur: "جغرافیائی سیاست" },
+  spirituality: { hi: "अध्यात्म", es: "Espiritualidad", ur: "روحانیت" },
+  "unsung-heroes": { hi: "अनसुने नायक", es: "Héroes olvidados", ur: "گمنام ہیرو" },
+  "book-review": { hi: "पुस्तक समीक्षा", es: "Reseña de libros", ur: "کتابوں پر تبصرہ" },
+  archive: { hi: "अभिलेखागार", es: "Archivo", ur: "آرکائیو" },
+}
+function useSiteLanguage() {
+  const [language, setLanguage] = useState<keyof typeof ui>("en")
+  useEffect(() => {
+    const sync = () => {
+      const value = window.localStorage.getItem("chancellor-language")
+      if (value === "hi" || value === "es" || value === "ur" || value === "en") setLanguage(value)
+    }
+    sync()
+    window.addEventListener("chancellor-language-change", sync)
+    window.addEventListener("storage", sync)
+    return () => { window.removeEventListener("chancellor-language-change", sync); window.removeEventListener("storage", sync) }
+  }, [])
+  return language
+}
+function localizedDate(iso: string, language: keyof typeof ui) {
+  const locale = language === "hi" ? "hi-IN" : language === "es" ? "es-ES" : language === "ur" ? "ur-PK" : "en-IN"
+  try { return new Date(iso).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" }) } catch { return "" }
+}
 
 function Kicker({ article }: { article: Article }) {
+  const language = useSiteLanguage()
   if (!article.categorySlug) return null
   return (
     <Link
@@ -18,11 +56,11 @@ function Kicker({ article }: { article: Article }) {
 function Byline({ article }: { article: Article }) {
   return (
     <p className="font-sans text-xs text-muted-foreground">
-      By <span className="text-foreground">{article.authorName}</span>
+      {ui[language].by} <span className="text-foreground">{article.authorName}</span>
       <span className="mx-1.5" aria-hidden="true">
         &middot;
       </span>
-      {formatDate(article.date)}
+      {localizedDate(article.date, language)}
     </p>
   )
 }
