@@ -36,7 +36,7 @@ export default async function AuthorPage({
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4">
+      <main id="main-content" tabIndex={-1} aria-label="Main content" className="mx-auto w-full max-w-6xl flex-1 px-4">
         <PageMasthead
           eyebrow="Contributor"
           title={stripHtml(author.name)}
