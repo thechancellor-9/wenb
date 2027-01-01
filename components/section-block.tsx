@@ -6,7 +6,7 @@ import { FeatureCard, HeadlineItem } from "@/components/article-card"
 import { useEffect, useState } from "react"
 
 const labels = {
-  en: { more: "More", coming: "{labels[language].coming}" },
+  en: { more: "More", coming: "{labels.en.coming}" },
   hi: { more: "और", coming: "इस विभाग की और खबरें जल्द उपलब्ध होंगी।" },
   es: { more: "Más", coming: "Próximamente habrá más noticias de esta sección." },
   ur: { more: "مزید", coming: "اس شعبے سے مزید خبریں جلد دستیاب ہوں گی۔" },
