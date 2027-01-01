@@ -45,7 +45,7 @@ export default async function CategoryPage({
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4">
+      <main id="main-content" tabIndex={-1} aria-label="Main content" className="mx-auto w-full max-w-6xl flex-1 px-4">
         <PageMasthead
           eyebrow="Section"
           title={category.name}
@@ -58,7 +58,7 @@ export default async function CategoryPage({
           </p>
         ) : (
           <>
-            <div className="border-b border-border py-8">
+            <section aria-label="Featured story" className="border-b border-border py-8">
               <LeadCard article={lead} />
             </div>
             {rest.length > 0 && (
