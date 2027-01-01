@@ -17,7 +17,13 @@ function plainTitle(value: string) {
     .trim()
 }
 
-export function LatestTicker() {\n  const [language, setLanguage] = useState<"en" | "hi" | "es" | "ur">("en")\n  useEffect(() => {\n    const sync = () => { const v = window.localStorage.getItem("chancellor-language"); if (v === "hi" || v === "es" || v === "ur" || v === "en") setLanguage(v) }\n    sync(); window.addEventListener("chancellor-language-change", sync); window.addEventListener("storage", sync)\n    return () => { window.removeEventListener("chancellor-language-change", sync); window.removeEventListener("storage", sync) }\n  }, [])
+export function LatestTicker() {
+  const [language, setLanguage] = useState<"en" | "hi" | "es" | "ur">("en")
+  useEffect(() => {
+    const sync = () => { const v = window.localStorage.getItem("chancellor-language"); if (v === "hi" || v === "es" || v === "ur" || v === "en") setLanguage(v) }
+    sync(); window.addEventListener("chancellor-language-change", sync); window.addEventListener("storage", sync)
+    return () => { window.removeEventListener("chancellor-language-change", sync); window.removeEventListener("storage", sync) }
+  }, [])
   const [headlines, setHeadlines] = useState<Array<{ slug: string; title: string }>>([])
 
   useEffect(() => {
@@ -42,8 +48,8 @@ export function LatestTicker() {\n  const [language, setLanguage] = useState<"en
   if (!headlines.length) return null
 
   return (
-    <div className="flex w-full items-stretch overflow-hidden border-b border-foreground bg-[#171717] text-white" aria-label="Latest news">
-      <span className="z-10 flex shrink-0 items-center bg-[#a51f2b] px-4 py-2 font-sans text-[0.68rem] font-bold uppercase tracking-[0.18em]">
+    <div className="flex w-full items-stretch overflow-hidden border-b border-foreground bg-[#171717] text-white" aria-label="Latest news" role="region>
+      <span aria-hidden="true" className="z-10 flex shrink-0 items-center bg-[#a51f2b] px-4 py-2 font-sans text-[0.68rem] font-bold uppercase tracking-[0.18em]">
         Latest
       </span>
       <div className="ticker-mask min-w-0 flex-1 overflow-hidden py-2">
