@@ -28,7 +28,8 @@ export function SiteFooter() {
       if (next === "hi" || next === "es" || next === "ur" || next === "en") setLanguage(next)
     }
     window.addEventListener("storage", onStorage)
-    return () => window.removeEventListener("storage", onStorage)
+    window.addEventListener("chancellor-language-change", onStorage as EventListener)
+    return () => { window.removeEventListener("storage", onStorage); window.removeEventListener("chancellor-language-change", onStorage as EventListener) }
   }, [])
   const t = translations[language]
   const year = new Date().getFullYear()
