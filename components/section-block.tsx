@@ -1,6 +1,16 @@
+"use client"
+
 import Link from "next/link"
 import type { Article, WPCategory } from "@/lib/wordpress"
 import { FeatureCard, HeadlineItem } from "@/components/article-card"
+import { useEffect, useState } from "react"
+
+const labels = {
+  en: { more: "More", coming: "{labels[language].coming}" },
+  hi: { more: "और", coming: "इस विभाग की और खबरें जल्द उपलब्ध होंगी।" },
+  es: { more: "Más", coming: "Próximamente habrá más noticias de esta sección." },
+  ur: { more: "مزید", coming: "اس شعبے سے مزید خبریں جلد دستیاب ہوں گی۔" },
+} as const
 
 export function SectionHeading({
   title,
@@ -9,6 +19,17 @@ export function SectionHeading({
   title: string
   href?: string
 }) {
+  const [language, setLanguage] = useState<keyof typeof labels>("en")
+  useEffect(() => {
+    const sync = () => {
+      const saved = window.localStorage.getItem("chancellor-language")
+      if (saved === "hi" || saved === "es" || saved === "ur" || saved === "en") setLanguage(saved)
+    }
+    sync()
+    window.addEventListener("chancellor-language-change", sync)
+    window.addEventListener("storage", sync)
+    return () => { window.removeEventListener("chancellor-language-change", sync); window.removeEventListener("storage", sync) }
+  }, [])
   const content = (
     <h2 className="font-serif text-2xl font-bold tracking-tight text-foreground">
       {title}
