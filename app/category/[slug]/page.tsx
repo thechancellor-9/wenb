@@ -60,7 +60,7 @@ export default async function CategoryPage({
           <>
             <section aria-label="Featured story" className="border-b border-border py-8">
               <LeadCard article={lead} />
-            </div>
+            </section>
             {rest.length > 0 && (
               <div className="grid gap-x-8 gap-y-10 py-8 sm:grid-cols-2 lg:grid-cols-3">
                 {rest.map((a) => (
