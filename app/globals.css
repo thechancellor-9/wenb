@@ -237,3 +237,32 @@
   padding: 0.15rem 0.6rem 0 0;
   color: var(--accent);
 }
+
+/* Accessibility: visible keyboard focus, skip navigation, and comfortable targets. */
+.skip-link {
+  position: absolute;
+  z-index: 1000;
+  top: 0.5rem;
+  left: 0.5rem;
+  transform: translateY(-160%);
+  padding: 0.75rem 1rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.skip-link:focus { transform: translateY(0); }
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #145dcc;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+:where(button, select, input) { min-height: 2.75rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
