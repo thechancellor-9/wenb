@@ -4,7 +4,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
-import { Menu, X, Search, ChevronDown } from "lucide-react"
+import { Menu, X, Search, ChevronDown, Languages } from "lucide-react"
 import { NAV_SECTIONS } from "@/lib/wordpress"
 import { LatestTicker } from "@/components/latest-ticker"
 
@@ -23,7 +23,26 @@ export function SiteHeader() {
   const [searchOpen, setSearchOpen] = useState(false)
   const [sectionsOpen, setSectionsOpen] = useState(false)
   const [query, setQuery] = useState("")
+  const [language, setLanguage] = useState("en")
+  const copy = {
+    en: { home: "Home", sections: "Sections", about: "About", search: "Search The Chancellor…", go: "Go" },
+    hi: { home: "मुखपृष्ठ", sections: "विभाग", about: "हमारे बारे में", search: "द चांसलर में खोजें…", go: "खोजें" },
+    es: { home: "Inicio", sections: "Secciones", about: "Acerca de", search: "Buscar en The Chancellor…", go: "Ir" },
+    ur: { home: "صفحۂ اول", sections: "شعبے", about: "ہمارے بارے میں", search: "دی چانسلر میں تلاش کریں…", go: "تلاش" },
+  } as const
+  const t = copy[language as keyof typeof copy]
   const sectionsRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("chancellor-language")
+    if (saved === "hi" || saved === "es" || saved === "ur") setLanguage(saved)
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.lang = language
+    document.documentElement.dir = language === "ur" ? "rtl" : "ltr"
+    window.localStorage.setItem("chancellor-language", language)
+  }, [language])
 
   // Close the Sections dropdown on outside click or Escape.
   useEffect(() => {
@@ -115,7 +134,7 @@ export function SiteHeader() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search The Chancellor…"
+              placeholder={t.search}
               className="w-full bg-transparent font-serif text-lg outline-none placeholder:text-muted-foreground"
             />
             <button
