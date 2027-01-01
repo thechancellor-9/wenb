@@ -266,3 +266,37 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Accessible reading defaults: preserve browser zoom and user text-spacing overrides. */
+html {
+  scroll-padding-top: 1rem;
+}
+main:focus {
+  outline: none;
+}
+.article-body a,
+.article-body a:visited {
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+.article-body :where(h2, h3, h4) {
+  scroll-margin-top: 1rem;
+}
+.article-body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.article-body th,
+.article-body td {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+}
+@media (max-width: 640px) {
+  .article-body {
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+}
