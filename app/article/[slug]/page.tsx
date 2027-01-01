@@ -103,8 +103,8 @@ export default async function ArticlePage({
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
-      <main className="flex-1">
-        <article className="mx-auto max-w-3xl px-4 py-10">
+      <main id="main-content" tabIndex={-1} aria-label="Main content" className="flex-1">
+        <article aria-labelledby="article-title" className="mx-auto max-w-3xl px-4 py-10">
           {/* Header */}
           <header>
             {article.categorySlug && (
@@ -115,7 +115,7 @@ export default async function ArticlePage({
                 {article.categoryName}
               </Link>
             )}
-            <h1 className="mt-3 text-balance font-serif text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl">
+            <h1 id="article-title" className="mt-3 text-balance font-serif text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl">
               {article.title}
             </h1>
             {article.excerpt && (
@@ -193,9 +193,9 @@ export default async function ArticlePage({
 
         {/* Related */}
         {related.length > 0 && (
-          <section className="border-t-2 border-foreground bg-secondary">
+          <section aria-labelledby="related-stories-heading" className="border-t-2 border-foreground bg-secondary">
             <div className="mx-auto max-w-3xl px-4 py-10">
-              <h2 className="mb-4 font-serif text-2xl font-bold text-foreground">
+              <h2 id="related-stories-heading" className="mb-4 font-serif text-2xl font-bold text-foreground">
                 More from {article.categoryName}
               </h2>
               <div className="flex flex-col divide-y divide-border">
