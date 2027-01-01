@@ -11,6 +11,10 @@ const socialLinks = [
   { name: "YouTube", href: "https://www.youtube.com/@TheChancellor-f6x", mark: "▶" },
 ]
 
+const sectionNames: Record<string, Record<string, string>> = {
+  "cover-story": { hi: "मुख्य कहानी", es: "Reportaje principal", ur: "سرورق کی کہانی" }, editorial: { hi: "संपादकीय", es: "Editorial", ur: "اداریہ" }, "op-ed": { hi: "विचार", es: "Opinión", ur: "رائے" }, "geo-politics": { hi: "भू-राजनीति", es: "Geopolítica", ur: "جغرافیائی سیاست" }, spirituality: { hi: "अध्यात्म", es: "Espiritualidad", ur: "روحانیت" }, "unsung-heroes": { hi: "अनसुने नायक", es: "Héroes olvidados", ur: "گمنام ہیرو" }, "book-review": { hi: "पुस्तक समीक्षा", es: "Reseñas de libros", ur: "کتابوں پر تبصرہ" }, archive: { hi: "अभिलेखागार", es: "Archivo", ur: "آرکائیو" },
+}
+
 const translations = {
   en: { follow: "Follow The Chancellor", sections: "Sections", paper: "The Paper", about: "About Us", editorials: "Editorials", archive: "Archive", legacy: "Legacy Site", rights: "All rights reserved.", description: "is a fortnightly newspaper covering politics, geopolitics, history, culture, and ideas from around the world—independent journalism with a global perspective." },
   hi: { follow: "द चांसलर को फ़ॉलो करें", sections: "विभाग", paper: "अख़बार", about: "हमारे बारे में", editorials: "संपादकीय", archive: "अभिलेखागार", legacy: "पुरानी वेबसाइट", rights: "सर्वाधिकार सुरक्षित।", description: "राजनीति, भू-राजनीति, इतिहास, संस्कृति और दुनिया भर के विचारों को समेटने वाला पाक्षिक समाचार-पत्र है—वैश्विक दृष्टिकोण के साथ स्वतंत्र पत्रकारिता।" },
@@ -56,7 +60,7 @@ export function SiteFooter() {
           <nav aria-label={t.sections}>
             <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-foreground">{t.sections}</h3>
             <ul className="mt-4 space-y-2">
-              {NAV_SECTIONS.slice(0, 6).map((s) => <li key={s.slug}><Link href={`/category/${s.slug}`} className="font-sans text-sm text-muted-foreground transition-colors hover:text-accent">{s.name}</Link></li>)}
+              {NAV_SECTIONS.slice(0, 6).map((s) => <li key={s.slug}><Link href={`/category/${s.slug}`} className="font-sans text-sm text-muted-foreground transition-colors hover:text-accent">{sectionNames[s.slug]?.[language] || s.name}</Link></li>)}
             </ul>
           </nav>
           <nav aria-label={t.paper}>
