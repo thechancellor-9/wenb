@@ -146,13 +146,15 @@ export function SiteHeader() {
 
       {/* Search bar (toggle) */}
       {searchOpen && (
-        <div className="border-t border-border bg-secondary">
+        <div id="site-search-panel" className="border-t border-border bg-secondary">
           <form
             onSubmit={submitSearch}
             className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-3"
           >
-            <Search className="h-4 w-4 text-muted-foreground" />
+            <Search className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+            <label htmlFor="site-search-input" className="sr-only">Search The Chancellor</label>
             <input
+              id="site-search-input"
               autoFocus
               type="search"
               value={query}
