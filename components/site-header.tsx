@@ -42,6 +42,7 @@ export function SiteHeader() {
     document.documentElement.lang = language
     document.documentElement.dir = language === "ur" ? "rtl" : "ltr"
     window.localStorage.setItem("chancellor-language", language)
+    window.dispatchEvent(new CustomEvent("chancellor-language-change", { detail: language }))
   }, [language])
 
   // Close the Sections dropdown on outside click or Escape.
