@@ -86,7 +86,7 @@ export function SiteHeader() {
 
 
   return (
-    <header className="border-b-2 border-foreground bg-background">
+    <header className="border-b-2 border-foreground bg-background">\n      <a href="#main-content" className="skip-link">Skip to main content</a>
       {/* Top utility bar */}
       <div className="border-b border-border">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2 text-xs">
@@ -105,7 +105,7 @@ export function SiteHeader() {
             </label>
             <button
               type="button"
-              aria-label="Toggle search"
+              aria-label={searchOpen ? "Close search" : "Open search"} aria-expanded={searchOpen} aria-controls="site-search-panel"
               onClick={() => setSearchOpen((v) => !v)}
               className="text-muted-foreground transition-colors hover:text-foreground"
             >
@@ -120,7 +120,7 @@ export function SiteHeader() {
         <div className="flex items-center justify-between">
           <button
             type="button"
-            aria-label="Toggle menu"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation"
             className="md:hidden"
             onClick={() => setMenuOpen((v) => !v)}
           >
@@ -170,7 +170,7 @@ export function SiteHeader() {
       )}
 
       {/* Section navigation */}
-      <nav className="border-t border-border" aria-label="Sections">
+      <nav className="border-t border-border" aria-label="Primary navigation">
         <div className="mx-auto hidden max-w-6xl items-center justify-center gap-6 px-4 py-2.5 md:flex">
           <Link
             href="/"
@@ -219,7 +219,7 @@ export function SiteHeader() {
 
         {/* Mobile menu */}
         {menuOpen && (
-          <div className="flex flex-col md:hidden">
+          <div id="mobile-navigation" className="flex flex-col md:hidden">
             <Link
               href="/"
               onClick={() => setMenuOpen(false)}
