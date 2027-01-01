@@ -188,6 +188,7 @@ export function SiteHeader() {
               type="button"
               aria-haspopup="true"
               aria-expanded={sectionsOpen}
+              aria-controls="sections-dropdown"
               onClick={() => setSectionsOpen((v) => !v)}
               className="flex items-center gap-1 font-sans text-[0.78rem] font-semibold uppercase tracking-wider text-foreground transition-colors hover:text-accent"
             >
@@ -197,7 +198,7 @@ export function SiteHeader() {
               />
             </button>
             {sectionsOpen && (
-              <div className="absolute left-1/2 top-full z-50 mt-2 w-56 -translate-x-1/2 border-2 border-foreground bg-background shadow-lg">
+              <div id="sections-dropdown" className="absolute left-1/2 top-full z-50 mt-2 w-56 -translate-x-1/2 border-2 border-foreground bg-background shadow-lg">
                 {NAV_SECTIONS.map((s) => (
                   <Link
                     key={s.slug}
