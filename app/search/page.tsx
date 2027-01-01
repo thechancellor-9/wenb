@@ -25,7 +25,7 @@ export default async function SearchPage({
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4">
+      <main id="main-content" tabIndex={-1} aria-label="Search results" className="mx-auto w-full max-w-3xl flex-1 px-4">
         <PageMasthead
           eyebrow="Search"
           title={query ? `Results for “${query}”` : "Search The Chancellor"}
