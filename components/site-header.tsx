@@ -86,7 +86,8 @@ export function SiteHeader() {
 
 
   return (
-    <header className="border-b-2 border-foreground bg-background">\n      <a href="#main-content" className="skip-link">Skip to main content</a>
+    <header className="border-b-2 border-foreground bg-background">
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       {/* Top utility bar */}
       <div className="border-b border-border">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2 text-xs">
