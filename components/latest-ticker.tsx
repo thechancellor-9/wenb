@@ -17,7 +17,7 @@ function plainTitle(value: string) {
     .trim()
 }
 
-export function LatestTicker() {
+export function LatestTicker() {\n  const [language, setLanguage] = useState<"en" | "hi" | "es" | "ur">("en")\n  useEffect(() => {\n    const sync = () => { const v = window.localStorage.getItem("chancellor-language"); if (v === "hi" || v === "es" || v === "ur" || v === "en") setLanguage(v) }\n    sync(); window.addEventListener("chancellor-language-change", sync); window.addEventListener("storage", sync)\n    return () => { window.removeEventListener("chancellor-language-change", sync); window.removeEventListener("storage", sync) }\n  }, [])
   const [headlines, setHeadlines] = useState<Array<{ slug: string; title: string }>>([])
 
   useEffect(() => {
