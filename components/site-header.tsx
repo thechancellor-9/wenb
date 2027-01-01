@@ -215,7 +215,7 @@ export function SiteHeader() {
               {t.home}
             </Link>
             <p className="border-t border-border bg-secondary px-4 py-2 font-sans text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-              Sections
+              {t.sections}
             </p>
             {NAV_SECTIONS.map((s) => (
               <Link
