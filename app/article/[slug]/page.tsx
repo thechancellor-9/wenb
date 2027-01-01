@@ -170,7 +170,7 @@ export default async function ArticlePage({
           {/* Body */}
           <div
             className={`article-body mt-8${article.title.startsWith("Dr. Syama Prasad Mookerjee: The Sentinel of Bharat’s Territorial & Civilisational Unity") ? " article-body-mookerjee" : ""}`}
-            dangerouslySetInnerHTML={{ __html: prepareArticleBody(article.slug === "mata-kheer-bhawani-where-the-goddess-speaks-in-colours" ? removeDesignSuggestions(article.content) : article.content, article.authorName).replace(/<img(?![^>]*\bloading=)[^>]*>/gi, (tag) => tag.replace("<img", '<img loading="lazy" decoding="async"')) }}
+            dangerouslySetInnerHTML={{ __html: prepareArticleBody(article.slug === "mata-kheer-bhawani-where-the-goddess-speaks-in-colours" ? removeDesignSuggestions(article.content) : article.content, article.authorName).replace(/<img\b[^>]*>/gi, (tag) => { const withAlt = /\balt\s*=/i.test(tag) ? tag : tag.replace(/<img\b/i, '<img alt=""'); return /\bloading\s*=/.test(withAlt) ? withAlt : withAlt.replace(/<img\b/i, '<img loading="lazy" decoding="async"') }) }}
           />
 
           {/* Tags */}
